@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Create account' if mode == 'register' else 'Login' }} | CITYPULSE{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <div class="auth-aside"><div class="eyebrow">CITYPULSE ACCESS</div><h1>Your journey<br><em>starts here.</em></h1><p>Sign in to view your bus dashboard and explore the India demo network.</p><div class="aside-stat"><b>01</b><span>One place for your journey information.</span></div></div>
+  <div class="auth-card">
+    <div class="card-kicker">{{ 'NEW PASSENGER' if mode == 'register' else 'WELCOME BACK' }}</div>
+    <h2>{{ 'Create your account' if mode == 'register' else 'Sign in' }}</h2>
+    <p class="muted">{{ 'Register to access your passenger dashboard.' if mode == 'register' else 'Enter your details to continue to CITYPULSE.' }}</p>
+    <form method="POST" action="{{ url_for('register' if mode == 'register' else 'login') }}">
+      {% if mode == 'register' %}<label>Full name</label><input name="name" required placeholder="Your name">{% endif %}
+      <label>Email address</label><input type="email" name="email" required placeholder="name@example.com">
+      <label>Password</label><input type="password" name="password" minlength="8" required placeholder="At least 8 characters">
+      <button class="button primary full" type="submit">{{ 'Create account' if mode == 'register' else 'Sign in securely' }} <span>→</span></button>
+    </form>
+    <p class="switch-text">{% if mode == 'register' %}Already registered? <a href="{{ url_for('login') }}">Sign in</a>{% else %}New to CITYPULSE? <a href="{{ url_for('register') }}">Create an account</a>{% endif %}</p>
+  </div>
+</section>
+{% endblock %}

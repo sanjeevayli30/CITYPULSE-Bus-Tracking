@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}India Demo Map | CITYPULSE{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>#map{height:560px;border-radius:18px;border:1px solid #263b52;z-index:1}.map-shell{padding:0 5% 55px}.map-heading{padding:45px 0 25px;display:flex;justify-content:space-between;gap:20px;align-items:end}.map-heading h1{font-size:36px}.map-note{color:#8da2b9;font-size:13px;max-width:330px;line-height:1.6}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#102137;color:#eaf4ff}.leaflet-container{background:#0c1726}</style>
+{% endblock %}
+{% block content %}
+<section class="map-shell"><div class="map-heading"><div><div class="eyebrow">INDIA NETWORK</div><h1>Explore the <em>map.</em></h1></div><p class="map-note">Sample bus markers for project demonstration. Real-time GPS tracking is not connected in this starter version.</p></div><div id="map"></div></section>
+{% endblock %}
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map = L.map('map').setView([22.8, 79.0], 5);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+  attribution: 'Tiles © Esri'
+}).addTo(map);
+fetch('{{ url_for("api_buses") }}')
+ .then(r => r.json())
+ .then(buses => buses.forEach(bus => {
+   L.marker([bus.lat, bus.lng]).addTo(map)
+    .bindPopup(`<b>${bus.bus_number}</b><br>${bus.source} → ${bus.destination}<br>${bus.status}`);
+ }));
+</script>
+{% endblock %}

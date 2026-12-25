@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Admin | CITYPULSE{% endblock %}
+{% block content %}
+<section class="page-head"><div><div class="eyebrow">ADMINISTRATION</div><h1>Control <em>overview.</em></h1><p class="muted">Local demonstration administration panel.</p></div></section>
+<section class="table-card"><div class="table-title"><h2>Registered accounts</h2><span>{{ users|length }} accounts</span></div><div class="table-scroll"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead><tbody>{% for user in users %}<tr><td>{{ user.name }}</td><td>{{ user.email }}</td><td>{{ user.role }}</td></tr>{% endfor %}</tbody></table></div></section>
+<section class="table-card"><div class="table-title"><h2>Demo fleet</h2></div><div class="table-scroll"><table><thead><tr><th>Bus</th><th>Route</th><th>Status</th></tr></thead><tbody>{% for bus in buses %}<tr><td>{{ bus.bus_number }}</td><td>{{ bus.source }} → {{ bus.destination }}</td><td>{{ bus.status }}</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

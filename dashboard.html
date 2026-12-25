@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | CITYPULSE{% endblock %}
+{% block content %}
+<section class="page-head"><div><div class="eyebrow">PASSENGER OVERVIEW</div><h1>Good to see you, <em>{{ session.get('name','Passenger') }}.</em></h1><p class="muted">Here is a quick overview of the CITYPULSE demo network.</p></div><a class="button primary" href="{{ url_for('track') }}">Open live map ↗</a></section>
+<section class="stats-grid"><div class="stat-card"><small>DEMO BUSES</small><strong>{{ total }}</strong><span>In sample fleet</span></div><div class="stat-card"><small>ON ROUTE</small><strong>{{ active }}</strong><span>Sample status</span></div><div class="stat-card"><small>NETWORK</small><strong>India</strong><span>Demo coverage</span></div></section>
+<section class="table-card"><div class="table-title"><div><span class="eyebrow">FLEET DIRECTORY</span><h2>Available buses</h2></div><a href="{{ url_for('track') }}">View map →</a></div><div class="table-scroll"><table><thead><tr><th>Bus number</th><th>From</th><th>To</th><th>Status</th></tr></thead><tbody>{% for bus in buses %}<tr><td>{{ bus.bus_number }}</td><td>{{ bus.source }}</td><td>{{ bus.destination }}</td><td><span class="status {{ 'active' if bus.status == 'On Route' else '' }}">{{ bus.status }}</span></td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

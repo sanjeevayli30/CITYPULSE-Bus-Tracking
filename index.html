@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}CITYPULSE | India Bus Tracking{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="pulse"></span> SMART MOBILITY · INDIA</div>
+    <h1>Move smarter.<br><em>Know your route.</em></h1>
+    <p class="lead">A simple bus tracking experience that brings routes, fleet information and journey updates together in one place.</p>
+    <div class="hero-actions">
+      <a class="button primary" href="{{ url_for('track') }}">Explore live map <span>↗</span></a>
+      <a class="button secondary" href="{{ url_for('register') }}">Create account</a>
+    </div>
+    <div class="trust-line"><span>●</span> India-focused demo network <span>·</span> Clear journey overview</div>
+  </div>
+  <div class="hero-visual">
+    <div class="map-card">
+      <div class="map-top"><span>NETWORK OVERVIEW</span><span class="live-tag">● DEMO LIVE</span></div>
+      <div class="india-map">
+        <div class="map-grid"></div><div class="route-line"></div>
+        <span class="pin pin-one">●</span><span class="pin pin-two">●</span><span class="pin pin-three">●</span>
+        <span class="city city-a">DELHI</span><span class="city city-b">MUMBAI</span><span class="city city-c">BENGALURU</span>
+        <div class="map-label">INDIA <small>TRANSIT NETWORK</small></div>
+      </div>
+      <div class="map-bottom"><div><b>{{ bus_count }}</b><small>Demo buses</small></div><div><b>{{ route_count }}</b><small>Routes</small></div><div><b>24/7</b><small>Access</small></div></div>
+    </div>
+    <div class="float-note"><span class="float-icon">↗</span><div><b>Journey clarity</b><small>Routes at a glance</small></div></div>
+  </div>
+</section>
+<section class="features">
+  <div class="section-heading"><span>BUILT FOR SIMPLE TRAVEL</span><h2>Everything in one view.</h2></div>
+  <div class="feature-grid">
+    <article class="feature"><div class="feature-icon">⌖</div><h3>Route visibility</h3><p>Explore sample bus locations and routes on an interactive map.</p></article>
+    <article class="feature"><div class="feature-icon">▤</div><h3>Fleet overview</h3><p>View the demonstration fleet, destinations and current status.</p></article>
+    <article class="feature"><div class="feature-icon">◈</div><h3>Simple dashboard</h3><p>Keep passenger access and administrator tools organised.</p></article>
+  </div>
+</section>
+{% endblock %}
